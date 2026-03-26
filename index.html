@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Motoraanhanger Huren — [Jouw Naam]</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --accent: #1F5C99;
+    --accent-light: #e8f0fb;
+    --text: #1a1a1a;
+    --muted: #555;
+    --border: #ddd;
+    --radius: 10px;
+  }
+  body { font-family: Arial, Helvetica, sans-serif; color: var(--text); background: #f5f5f5; }
+  a { color: var(--accent); }
+
+  /* NAV */
+  nav { background: var(--accent); color: #fff; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; }
+  nav .logo { font-size: 18px; font-weight: bold; letter-spacing: .5px; }
+  nav .phone { font-size: 15px; }
+  nav .phone a { color: #fff; text-decoration: none; font-weight: bold; }
+
+  /* HERO */
+  .hero { background: linear-gradient(135deg, #1F5C99 0%, #0d3a6b 100%); color: #fff; text-align: center; padding: 64px 24px 48px; }
+  .hero h1 { font-size: clamp(26px, 5vw, 42px); margin-bottom: 12px; }
+  .hero p { font-size: 18px; opacity: .9; margin-bottom: 32px; max-width: 560px; margin-left: auto; margin-right: auto; }
+  .hero .cta-btn { display: inline-block; background: #25D366; color: #fff; font-size: 17px; font-weight: bold; padding: 16px 36px; border-radius: 50px; text-decoration: none; }
+  .hero .cta-btn:hover { background: #1ebe5a; }
+
+  /* SECTIONS */
+  section { max-width: 860px; margin: 0 auto; padding: 48px 24px; }
+  h2 { font-size: 24px; color: var(--accent); margin-bottom: 20px; padding-bottom: 8px; border-bottom: 2px solid var(--accent-light); }
+
+  /* PRICE CARDS */
+  .price-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-top: 8px; }
+  .price-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 20px; text-align: center; }
+  .price-card.featured { border-color: var(--accent); border-width: 2px; }
+  .price-card .label { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 8px; }
+  .price-card .amount { font-size: 34px; font-weight: bold; color: var(--accent); }
+  .price-card .sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .price-note { margin-top: 12px; font-size: 13px; color: var(--muted); }
+
+  /* FEATURES */
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .feature { background: #fff; border-radius: var(--radius); padding: 20px; border: 1px solid var(--border); }
+  .feature .icon { font-size: 28px; margin-bottom: 10px; }
+  .feature h3 { font-size: 15px; margin-bottom: 6px; }
+  .feature p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+  /* HOW IT WORKS */
+  .steps { counter-reset: step; display: flex; flex-direction: column; gap: 16px; }
+  .step { display: flex; align-items: flex-start; gap: 16px; background: #fff; border-radius: var(--radius); padding: 20px; border: 1px solid var(--border); }
+  .step-num { background: var(--accent); color: #fff; font-weight: bold; font-size: 16px; min-width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .step-body h3 { font-size: 15px; margin-bottom: 4px; }
+  .step-body p { font-size: 13px; color: var(--muted); }
+
+  /* SPECS TABLE */
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); }
+  th { background: var(--accent); color: #fff; text-align: left; padding: 12px 16px; font-size: 14px; }
+  td { padding: 11px 16px; font-size: 14px; border-top: 1px solid var(--border); }
+  tr:nth-child(even) td { background: #f9f9f9; }
+
+  /* BOOKING FORM */
+  .booking-box { background: #fff; border-radius: var(--radius); border: 1px solid var(--border); padding: 32px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  @media (max-width: 520px) { .form-row { grid-template-columns: 1fr; } }
+  label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 5px; color: var(--muted); }
+  input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; font-family: inherit; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+  textarea { resize: vertical; min-height: 80px; }
+  .submit-btn { display: block; width: 100%; background: #25D366; color: #fff; font-size: 16px; font-weight: bold; padding: 14px; border: none; border-radius: 8px; cursor: pointer; margin-top: 8px; }
+  .submit-btn:hover { background: #1ebe5a; }
+  .form-note { font-size: 12px; color: var(--muted); text-align: center; margin-top: 10px; }
+
+  /* FOOTER */
+  footer { background: #1a1a1a; color: #aaa; text-align: center; padding: 24px; font-size: 13px; }
+  footer strong { color: #fff; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">🏍️ MotorTrailer [Stad]</div>
+  <div class="phone"><a href="tel:+31600000000">📞 06-00 000 000</a></div>
+</nav>
+
+<div class="hero">
+  <h1>Motoraanhanger huren in [Regio]</h1>
+  <p>Veilig je motor vervoeren naar een circuit, op vakantie of bij aankoop. Snel geregeld, eerlijke prijs.</p>
+  <a href="https://wa.me/31600000000?text=Hoi!%20Ik%20wil%20graag%20een%20motoraanhanger%20huren." class="cta-btn">💬 Direct reserveren via WhatsApp</a>
+</div>
+
+<section id="prijzen">
+  <h2>Tarieven</h2>
+  <div class="price-grid">
+    <div class="price-card">
+      <div class="label">Per dag</div>
+      <div class="amount">€25</div>
+      <div class="sub">Inclusief spanriemen &amp; wielblok</div>
+    </div>
+    <div class="price-card featured">
+      <div class="label">Weekend ⭐</div>
+      <div class="amount">€50</div>
+      <div class="sub">Vrijdag tot maandag</div>
+    </div>
+    <div class="price-card">
+      <div class="label">Per week</div>
+      <div class="amount">€140</div>
+      <div class="sub">7 dagen aaneengesloten</div>
+    </div>
+  </div>
+  <p class="price-note">Borg: €150 (contant of per bank, retour bij onbeschadigde inlevering) &nbsp;|&nbsp; B-rijbewijs voldoende</p>
+</section>
+
+<section id="kenmerken">
+  <h2>Wat krijg je?</h2>
+  <div class="features">
+    <div class="feature">
+      <div class="icon">🔒</div>
+      <h3>Veilig bevestigd</h3>
+      <p>Inclusief professionele spanriemen en wielblok. Jouw motor staat stevig vast.</p>
+    </div>
+    <div class="feature">
+      <div class="icon">🚗</div>
+      <h3>B-rijbewijs</h3>
+      <p>Geen BE-rijbewijs nodig. Ongeremd, max. 750 kg laadvermogen.</p>
+    </div>
+    <div class="feature">
+      <div class="icon">📍</div>
+      <h3>Ophalen in [Stad]</h3>
+      <p>Gemakkelijk bereikbaar. Flexibele ophaal- en inlevertijden in overleg.</p>
+    </div>
+    <div class="feature">
+      <div class="icon">📞</div>
+      <h3>Persoonlijk contact</h3>
+      <p>Direct contact via WhatsApp. Geen formulieren, geen wachttijden.</p>
+    </div>
+  </div>
+</section>
+
+<section id="specs">
+  <h2>Specificaties aanhanger</h2>
+  <table>
+    <tr><th>Eigenschap</th><th>Details</th></tr>
+    <tr><td>Laadvloer</td><td>220 x 130 cm</td></tr>
+    <tr><td>Max. laadvermogen</td><td>750 kg</td></tr>
+    <tr><td>Geremd</td><td>Nee (ongeremd)</td></tr>
+    <tr><td>Rijbewijs</td><td>B voldoende</td></tr>
+    <tr><td>Verlichting</td><td>7-polige aansluiting (LED)</td></tr>
+    <tr><td>Inclusief</td><td>Oprijplaat, spanriemen, wielblok, disselslot</td></tr>
+    <tr><td>Geschikt voor</td><td>1 motor (ook zware modellen)</td></tr>
+  </table>
+</section>
+
+<section id="hoe-werkt-het">
+  <h2>Hoe werkt het?</h2>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-body"><h3>Stuur een WhatsApp</h3><p>Geef je gewenste datum(s) door via WhatsApp. Je hoort binnen 2 uur of de aanhanger beschikbaar is.</p></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-body"><h3>Bevestig en betaal borg</h3><p>Na bevestiging ontvang je een huurovereenkomst. Borg (€150) wordt bij ophalen voldaan.</p></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-body"><h3>Haal op in [Stad]</h3><p>Rij de aanhanger op, span de motor vast — en je kunt vertrekken. We helpen je graag bij het aankoppelen.</p></div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-body"><h3>Breng terug, borg retour</h3><p>Lever de aanhanger schoon en onbeschadigd in. Borg wordt direct teruggestort.</p></div></div>
+  </div>
+</section>
+
+<section id="reserveren">
+  <h2>Reserveren</h2>
+  <div class="booking-box">
+    <div class="form-row">
+      <div>
+        <label for="naam">Naam</label>
+        <input type="text" id="naam" placeholder="Jouw naam">
+      </div>
+      <div>
+        <label for="tel">Telefoonnummer</label>
+        <input type="tel" id="tel" placeholder="06-xx xx xx xx">
+      </div>
+    </div>
+    <div class="form-row">
+      <div>
+        <label for="datum-van">Datum ophalen</label>
+        <input type="date" id="datum-van">
+      </div>
+      <div>
+        <label for="datum-tot">Datum terugbrengen</label>
+        <input type="date" id="datum-tot">
+      </div>
+    </div>
+    <div style="margin-bottom:16px">
+      <label for="opmerking">Opmerking (optioneel)</label>
+      <textarea id="opmerking" placeholder="Bijv. voor welk doel, welke motor, etc."></textarea>
+    </div>
+    <a href="https://wa.me/31600000000?text=Hoi!%20Ik%20wil%20een%20motoraanhanger%20huren." class="submit-btn">💬 Verstuur via WhatsApp</a>
+    <p class="form-note">Je wordt doorgestuurd naar WhatsApp. Geen account nodig.</p>
+  </div>
+</section>
+
+<footer>
+  <strong>MotorTrailer [Stad]</strong> &nbsp;|&nbsp; [Adres], [Postcode] [Stad] &nbsp;|&nbsp; <a href="tel:+31600000000" style="color:#aaa">06-00 000 000</a><br><br>
+  KvK: [nummer] &nbsp;|&nbsp; Vragen? App ons via WhatsApp, we reageren snel.
+</footer>
+
+</body>
+</html>
